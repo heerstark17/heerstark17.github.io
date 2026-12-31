@@ -10,14 +10,48 @@ permalink: /counter/
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title | escape }}</title>
 <style>
-body{margin:0;display:grid;place-items:center;min-height:100svh;background:radial-gradient(ellipse at center,#252839,#101118 70%);color:white;font:16px system-ui}
-main{position:relative;text-align:center}
-button{display:flex;align-items:center;gap:32px;padding:12px 12px 12px 32px;background:#21222b;border:1px solid #494b57;color:white;border-radius:60px;box-shadow:0 14px 40px #0005;cursor:pointer;font:600 clamp(22px,6vw,32px) system-ui;font-variant-numeric:tabular-nums;transition:transform .12s;touch-action:manipulation}
-button[hidden]{display:none}button:active{transform:scale(.95)}button:focus-visible{outline:3px solid #ceff79;outline-offset:5px}
-b{display:grid;place-items:center;background:#ceff79;color:#192010;border-radius:50%;width:60px;height:60px;font:38px Arial}
-p{position:absolute;width:100%;color:#ccc;font-size:14px}
-
-button:hover b {background:#e0ffa7}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #171717;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+main { position: relative; text-align: center; }
+button {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 10px 10px 10px 26px;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 999px;
+  font: inherit;
+  font-size: clamp(22px, 5vw, 28px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+b {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #171717;
+  color: white;
+  font: 28px/1 Arial, sans-serif;
+  letter-spacing: normal;
+}
+button:hover { border-color: #999; }
+button:active b { transform: scale(.92); }
+button:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+p { position: absolute; width: 100%; color: #555; font-size: 14px; }
 </style>
 </head>
 <body>
