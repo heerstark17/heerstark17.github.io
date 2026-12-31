@@ -22,30 +22,39 @@ button:hover b {background:#e0ffa7}
 </head>
 <body>
 <main>
-  <button type="button"><span aria-live="polite">Counter-0</span><b aria-hidden="true">+</b></button>
-</main>
-<script>
-const key = 'counter.total';
-const button = document.querySelector('button');
-let total = 0;
-function render() {
-  button.firstElementChild.textContent = 'Counter-' + total;
-  button.setAttribute('aria-label', 'Increase counter, current count ' + total);
-}
-function loadCount() {
-  try {
-    const value = Number(localStorage.getItem(key));
-    if (Number.isSafeInteger(value) && value >= 0) total = value;
-  } catch {}
-  render();
-}
-button.addEventListener('click', () => {
-  total++;
-  render();
-  try { localStorage.setItem(key, String(total)); } catch {}
+  <button type="button"><span aria-live="polite">Counter-…</span><b aria-hidden="true">+</b></button>
+<p role="status"></p></main>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+const db = createClient('https://qkuuermlujpgbgrihzvg.supabase.co', 'sb_publishable_9MKAuMDZIwCIsQ_WaJ79BA_w3VG0wo-', {
+  auth: {persistSession:false, detectSessionInUrl:false, autoRefreshToken:false}
 });
-window.addEventListener('storage', loadCount);
-loadCount();
+const button = document.querySelector('button');
+const message = document.querySelector('p');
+let count = -1;
+function show(value) {
+  if (!Number.isSafeInteger(value) || value < count) return;
+  count = value;
+  button.firstElementChild.textContent = 'Counter-' + count;
+  button.setAttribute('aria-label', 'Increase counter, current count ' + count);
+}
+async function refresh() {
+  const {data,error} = await db.from('pages_counter').select('total').single();
+  if (error) message.textContent = 'Reconnecting…';
+  else { show(data.total); message.textContent = ''; }
+}
+button.onclick = async () => {
+  const {data,error} = await db.rpc('increment_pages_counter');
+  if (error) message.textContent = 'Click unconfirmed. Check the count before retrying.';
+  else { show(data); message.textContent = ''; }
+};
+db.channel('count').on('postgres_changes',
+  {event:'UPDATE',schema:'public',table:'pages_counter'},
+  event => show(event.new.total)
+).subscribe(state => { if (state === 'SUBSCRIBED') refresh(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+refresh();
 </script>
-</body>
-</html>
+</body></html>
